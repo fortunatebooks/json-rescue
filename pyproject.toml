@@ -1,0 +1,66 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "json-rescue"
+version = "0.1.0"
+description = "Extract and repair JSON-ish payloads from LLM responses, Markdown fences, and prose wrappers."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [
+  { name = "json-rescue maintainers" }
+]
+keywords = [
+  "json",
+  "llm",
+  "structured-output",
+  "agents",
+  "cli",
+  "repair",
+  "markdown"
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Topic :: Text Processing"
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "build>=1.2",
+  "pytest>=7.4",
+  "ruff>=0.6"
+]
+
+[project.scripts]
+json-rescue = "json_rescue.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/fortunatebooks/json-rescue"
+Source = "https://github.com/fortunatebooks/json-rescue"
+Issues = "https://github.com/fortunatebooks/json-rescue/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/json_rescue"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "C4", "SIM"]

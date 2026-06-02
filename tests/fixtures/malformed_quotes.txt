@@ -1,0 +1,4 @@
+{
+  “message”: “Hello from smart quotes”,
+  “nested”: {“ok”: true,},
+}

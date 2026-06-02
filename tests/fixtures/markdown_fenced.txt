@@ -1,0 +1,8 @@
+Sure — here is the payload:
+
+```json
+{
+  "title": "Example",
+  "items": [1, 2, 3]
+}
+```
