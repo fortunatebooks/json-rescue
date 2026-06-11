@@ -112,7 +112,8 @@ json-rescue response.txt --expect array
 ```
 
 Supported expectations are `object`, `array`, `string`, `number`, `boolean`, `null`, and
-`any`.
+`any`. The CLI defaults to `any`, so it accepts any valid top-level JSON value unless
+you choose a narrower expectation.
 
 ### Include parser metadata
 
@@ -131,6 +132,11 @@ Example metadata:
   "repair_used": false
 }
 ```
+
+### Exit status
+
+The CLI exits with `0` when parsing succeeds and `1` when extraction, repair, JSON
+decoding, or top-level type validation fails.
 
 ## Python API
 
@@ -194,6 +200,10 @@ result = parse_jsonish(raw, repair_fn=my_repair_hook)
 ### `parse_jsonish(raw_text, *, strict=False, expect=("object", "array"), repair_fn=None)`
 
 Extracts, cleans, and parses a JSON-ish string. Returns `JsonRescueResult`.
+
+By default, the Python API accepts top-level objects and arrays because those are the
+most common LLM structured-output payloads. Pass `expect=("any",)` or `expect=()` to
+accept scalar JSON values such as strings, numbers, booleans, and `null`.
 
 ### `extract_json_candidate(raw_text)`
 
