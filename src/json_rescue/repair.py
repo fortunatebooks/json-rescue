@@ -16,6 +16,8 @@ def _matches_expect(value: Any, expect: Sequence[str]) -> bool:
     if not expect:
         return True
     normalized = {item.lower() for item in expect}
+    if "any" in normalized:
+        return True
     if isinstance(value, dict):
         return "object" in normalized or "dict" in normalized
     if isinstance(value, list):

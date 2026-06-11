@@ -56,3 +56,9 @@ def test_type_expectation_failure_is_structured():
     assert not result.ok
     assert result.error is not None
     assert result.error.stage == "type_check"
+
+
+def test_expect_any_accepts_scalar_values():
+    result = parse_jsonish('"plain string"', expect=("any",))
+    assert result.ok
+    assert result.value == "plain string"
