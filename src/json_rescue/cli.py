@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 from typing import Optional, Sequence
 
+from . import __version__
 from .repair import parse_jsonish
 
 
@@ -45,7 +46,7 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Print the full JsonRescueResult metadata instead of only the parsed value.",
     )
-    parser.add_argument("--version", action="version", version="json-rescue 0.1.0")
+    parser.add_argument("--version", action="version", version=f"json-rescue {__version__}")
     return parser
 
 

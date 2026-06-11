@@ -3,6 +3,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from json_rescue import __version__
+
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURES = Path(__file__).parent / "fixtures"
 
@@ -48,3 +50,9 @@ def test_cli_writes_output_file():
         assert json.loads(out.read_text(encoding="utf-8")) == {"ok": True, "count": 2}
     finally:
         out.unlink(missing_ok=True)
+
+
+def test_cli_version_matches_package_version():
+    proc = run_cli("--version")
+    assert proc.returncode == 0
+    assert proc.stdout.strip() == f"json-rescue {__version__}"
